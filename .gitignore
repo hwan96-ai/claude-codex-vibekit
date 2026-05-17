@@ -1,0 +1,27 @@
+# Workflow artifacts (generated at runtime)
+.claude/workflow/
+.claude/learnings/
+
+# Settings backups (created by installer)
+.claude/settings.json.backup-*
+
+# OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor-specific
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Dependencies (none in this repo, but just in case)
+node_modules/
+venv/
+__pycache__/
+*.pyc
