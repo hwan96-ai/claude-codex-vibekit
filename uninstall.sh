@@ -12,13 +12,16 @@
 set -u
 
 CLAUDE_HOME="${CLAUDE_HOME:-$HOME/.claude}"
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 AUTO_YES=0
 if [ "${1:-}" = "--yes" ] || [ "${1:-}" = "-y" ]; then AUTO_YES=1; fi
 
 echo "Vibekit uninstall plan:"
 echo "  claude_home: $CLAUDE_HOME"
+echo "  codex_home:  $CODEX_HOME"
 echo "  - remove ~/.claude/commands/hwan-refactor-*.md"
 echo "  - remove ~/.claude/commands/git-safe.md"
+echo "  - remove ~/.codex/prompts/hwan-refactor-*.md"
 echo "  - remove ~/.claude/hooks/{block-dangerous-git.py,auto-save.sh,session-start.sh}"
 echo "  - remove vibekit-added entries from settings.json (backed up first)"
 echo "  - learnings/ are preserved (delete manually if desired)"
