@@ -125,6 +125,14 @@ for f in \
 done
 
 for f in \
+  "$CODEX_HOME/prompts/hwan-refactor-idea.md" \
+  "$CODEX_HOME/prompts/hwan-refactor-code.md" \
+  "$CODEX_HOME/prompts/hwan-refactor-design.md" \
+  "$CODEX_HOME/prompts/hwan-refactor-git.md"; do
+  if [ -f "$f" ]; then ok "$f"; else miss "$f missing (Codex prompt)"; vibekit_missing=$((vibekit_missing+1)); fi
+done
+
+for f in \
   "$CLAUDE_HOME/hooks/block-dangerous-git.py" \
   "$CLAUDE_HOME/hooks/auto-save.sh" \
   "$CLAUDE_HOME/hooks/session-start.sh"; do
