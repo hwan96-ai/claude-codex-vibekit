@@ -133,6 +133,17 @@ foreach ($rel in $cmdFiles) {
     if (Test-Path $p) { OK $p } else { MISS "$p missing"; $vibekitMissing++ }
 }
 
+$codexPromptFiles = @(
+    "prompts\hwan-refactor-idea.md",
+    "prompts\hwan-refactor-code.md",
+    "prompts\hwan-refactor-design.md",
+    "prompts\hwan-refactor-git.md"
+)
+foreach ($rel in $codexPromptFiles) {
+    $p = Join-Path $CodexHome $rel
+    if (Test-Path $p) { OK $p } else { MISS "$p missing (Codex prompt)"; $vibekitMissing++ }
+}
+
 $hookFiles = @(
     "hooks\block-dangerous-git.py",
     "hooks\auto-save.sh",
