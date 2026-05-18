@@ -39,6 +39,10 @@ for f in \
   "$CLAUDE_HOME/commands/hwan-refactor-design.md" \
   "$CLAUDE_HOME/commands/hwan-refactor-git.md" \
   "$CLAUDE_HOME/commands/git-safe.md" \
+  "$CODEX_HOME/prompts/hwan-refactor-idea.md" \
+  "$CODEX_HOME/prompts/hwan-refactor-code.md" \
+  "$CODEX_HOME/prompts/hwan-refactor-design.md" \
+  "$CODEX_HOME/prompts/hwan-refactor-git.md" \
   "$CLAUDE_HOME/hooks/block-dangerous-git.py" \
   "$CLAUDE_HOME/hooks/auto-save.sh" \
   "$CLAUDE_HOME/hooks/session-start.sh"; do
