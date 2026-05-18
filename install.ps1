@@ -65,14 +65,32 @@ foreach ($d in $dirs) {
     }
 }
 
-# ---------- 2. Slash commands ----------
-Write-Host "`n[2] Installing slash commands..."
+# ---------- 2. Slash commands (Claude Code) ----------
+Write-Host "`n[2] Installing Claude Code slash commands..."
 $cmdSrcDir = Join-Path $RepoRoot ".claude\commands"
 $cmdDstDir = Join-Path $ClaudeHome "commands"
 Get-ChildItem -Path $cmdSrcDir -Filter "*.md" | ForEach-Object {
     $dst = Join-Path $cmdDstDir $_.Name
     Copy-Item $_.FullName $dst -Force
     Write-OK "  copied $dst"
+}
+
+# ---------- 2b. Codex custom prompts ----------
+Write-Host "`n[2b] Installing Codex custom prompts..."
+$codexPromptsSrc = Join-Path $RepoRoot "codex-prompts"
+$codexPromptsDst = Join-Path $CodexHome "prompts"
+if (-not (Test-Path $codexPromptsDst)) {
+    New-Item -ItemType Directory -Path $codexPromptsDst -Force | Out-Null
+    Write-OK "  created $codexPromptsDst"
+}
+if (Test-Path $codexPromptsSrc) {
+    Get-ChildItem -Path $codexPromptsSrc -Filter "*.md" | ForEach-Object {
+        $dst = Join-Path $codexPromptsDst $_.Name
+        Copy-Item $_.FullName $dst -Force
+        Write-OK "  copied $dst"
+    }
+} else {
+    Write-Gray "  skipped (no codex-prompts\ in repo)"
 }
 
 if ($Mode -eq 'commands-only') {
