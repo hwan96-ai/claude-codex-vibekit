@@ -15,6 +15,11 @@ if ($env:CLAUDE_HOME) {
 } else {
     $ClaudeHome = Join-Path ([Environment]::GetFolderPath("UserProfile")) ".claude"
 }
+if ($env:CODEX_HOME) {
+    $CodexHome = $env:CODEX_HOME
+} else {
+    $CodexHome = Join-Path ([Environment]::GetFolderPath("UserProfile")) ".codex"
+}
 
 $requiredMissing = 0
 $optionalMissing = 0
