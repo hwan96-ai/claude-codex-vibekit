@@ -75,10 +75,12 @@ esac
 echo -e "\n${CYAN}=== Claude-Codex Vibekit Installer (mode: $MODE) ===${NC}"
 
 CLAUDE_HOME="${CLAUDE_HOME:-$HOME/.claude}"
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo -e "  ${GRAY}home:        $HOME${NC}"
 echo -e "  ${GRAY}claude_home: $CLAUDE_HOME${NC}"
+echo -e "  ${GRAY}codex_home:  $CODEX_HOME${NC}"
 echo -e "  ${GRAY}repo_root:   $REPO_ROOT${NC}"
 
 # Pick a python3 interpreter for JSON merging
