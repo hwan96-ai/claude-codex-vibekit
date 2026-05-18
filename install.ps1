@@ -33,10 +33,16 @@ if ($env:CLAUDE_HOME) {
 } else {
     $ClaudeHome = Join-Path $UserHome ".claude"
 }
+if ($env:CODEX_HOME) {
+    $CodexHome = $env:CODEX_HOME
+} else {
+    $CodexHome = Join-Path $UserHome ".codex"
+}
 $RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 Write-Gray "  home:        $UserHome"
 Write-Gray "  claude_home: $ClaudeHome"
+Write-Gray "  codex_home:  $CodexHome"
 Write-Gray "  repo_root:   $RepoRoot"
 
 # Detect Python (needed for safe JSON merging)
