@@ -14,10 +14,17 @@ if ($env:CLAUDE_HOME) {
 } else {
     $ClaudeHome = Join-Path ([Environment]::GetFolderPath("UserProfile")) ".claude"
 }
+if ($env:CODEX_HOME) {
+    $CodexHome = $env:CODEX_HOME
+} else {
+    $CodexHome = Join-Path ([Environment]::GetFolderPath("UserProfile")) ".codex"
+}
 
 Write-Host "Vibekit uninstall plan:"
 Write-Host "  claude_home: $ClaudeHome"
+Write-Host "  codex_home:  $CodexHome"
 Write-Host "  - remove commands\hwan-refactor-*.md and commands\git-safe.md"
+Write-Host "  - remove .codex\prompts\hwan-refactor-*.md"
 Write-Host "  - remove hooks\block-dangerous-git.py, hooks\auto-save.sh, hooks\session-start.sh"
 Write-Host "  - remove vibekit-added entries from settings.json (backed up first)"
 Write-Host "  - learnings\ are preserved (delete manually if desired)"
