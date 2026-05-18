@@ -44,9 +44,23 @@ $targets = @(
     "hooks\auto-save.sh",
     "hooks\session-start.sh"
 )
+$codexTargets = @(
+    "prompts\hwan-refactor-idea.md",
+    "prompts\hwan-refactor-code.md",
+    "prompts\hwan-refactor-design.md",
+    "prompts\hwan-refactor-git.md"
+)
 $removed = 0
 foreach ($rel in $targets) {
     $p = Join-Path $ClaudeHome $rel
+    if (Test-Path $p) {
+        Remove-Item $p -Force
+        Write-Host "removed $p"
+        $removed++
+    }
+}
+foreach ($rel in $codexTargets) {
+    $p = Join-Path $CodexHome $rel
     if (Test-Path $p) {
         Remove-Item $p -Force
         Write-Host "removed $p"
