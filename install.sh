@@ -103,8 +103,8 @@ for d in commands hooks learnings/idea learnings/code learnings/design learnings
   fi
 done
 
-# ---------- 2. Slash commands ----------
-echo -e "\n[2] Installing slash commands..."
+# ---------- 2. Slash commands (Claude Code) ----------
+echo -e "\n[2] Installing Claude Code slash commands..."
 for src in "$REPO_ROOT/.claude/commands/"*.md; do
   [ -f "$src" ] || continue
   base="$(basename "$src")"
@@ -112,6 +112,21 @@ for src in "$REPO_ROOT/.claude/commands/"*.md; do
   cp -f "$src" "$dst"
   echo -e "  ${GREEN}copied${NC} $dst"
 done
+
+# ---------- 2b. Codex custom prompts ----------
+echo -e "\n[2b] Installing Codex custom prompts..."
+mkdir -p "$CODEX_HOME/prompts"
+if [ -d "$REPO_ROOT/codex-prompts" ]; then
+  for src in "$REPO_ROOT/codex-prompts/"*.md; do
+    [ -f "$src" ] || continue
+    base="$(basename "$src")"
+    dst="$CODEX_HOME/prompts/$base"
+    cp -f "$src" "$dst"
+    echo -e "  ${GREEN}copied${NC} $dst"
+  done
+else
+  echo -e "  ${GRAY}skipped (no codex-prompts/ in repo)${NC}"
+fi
 
 if [ "$MODE" = "commands-only" ]; then
   echo -e "\n[3] Mode is commands-only: skipping hooks and settings.json."
